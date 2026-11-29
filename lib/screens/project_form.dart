@@ -236,6 +236,12 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                   onChanged: (String? value) {
                     _techStack = value ?? "";
                   },
+                  validator: (String? value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return "Tech Stack tidak boleh kosong!";
+                    }
+                    return null;
+                  },
                 ),
               ),
 
