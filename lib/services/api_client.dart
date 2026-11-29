@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 
 import '../config.dart';
 import '../models/project.dart';
+
 import 'package:myportofolio_mobile/models/experience.dart';
 
 /// Exception thrown when an API request returns a non-2xx status code.
@@ -26,7 +27,6 @@ class ApiClient {
   final String baseUrl;
 
   Uri _uri(String path) => Uri.parse('$baseUrl$path');
-
 
   // ====================
   // API EXPERIENCE
@@ -64,7 +64,6 @@ class ApiClient {
     final decoded = jsonDecode(response.body) as Map<String, dynamic>;
     return Experience.fromJson(decoded);
   }
-
 
   // ====================
   // API PROJECT

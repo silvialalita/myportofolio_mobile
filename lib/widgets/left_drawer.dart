@@ -47,7 +47,6 @@ class LeftDrawer extends StatelessWidget {
           ListTile(
             leading: Icon(Icons.home_outlined),
             title: const Text('Home'),
-            
 
             // Navigasi ke halaman utama portofolio
             onTap: () {
@@ -70,7 +69,6 @@ class LeftDrawer extends StatelessWidget {
           ListTile(
             leading: Icon(Icons.add_circle_outline),
             title: const Text('Add Project'),
-            
 
             // Navigasi ke halaman tambah proyek
             onTap: () async {
@@ -97,7 +95,6 @@ class LeftDrawer extends StatelessWidget {
           ListTile(
             leading: Icon(Icons.add_circle_outline),
             title: const Text('Add Experience'),
-            
 
             // Navigasi ke halaman tambah pengalaman
             onTap: () async {
@@ -105,7 +102,7 @@ class LeftDrawer extends StatelessWidget {
               final allowed = await ensureLoggedIn(context);
 
               if (!allowed || !context.mounted) return;
-              
+
               Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(builder: (context) => ExperienceFormPage()),
@@ -116,7 +113,6 @@ class LeftDrawer extends StatelessWidget {
           ListTile(
             leading: Icon(Icons.add_circle_outline),
             title: const Text('Add Education'),
-            
 
             // Navigasi ke halaman tambah pendidikan
             onTap: () {

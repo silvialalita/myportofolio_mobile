@@ -101,7 +101,9 @@ class _ExperienceListScreenState extends State<ExperienceListScreen> {
                     ),
                     isThreeLine: true,
                     trailing: Icon(
-                      experience.isOngoing ? Icons.timelapse : Icons.check_circle_outline,
+                      experience.isOngoing
+                          ? Icons.timelapse
+                          : Icons.check_circle_outline,
                     ),
                     onTap: () {
                       Navigator.push(

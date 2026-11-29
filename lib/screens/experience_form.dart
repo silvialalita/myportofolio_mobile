@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -108,11 +107,9 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
 
     try {
       // 4. Mengirim Experience ke backend.
-      final createdExperience =
-          await context.read<ApiClient>().createExperience(
-                newExperience,
-                token: token,
-              );
+      final createdExperience = await context
+          .read<ApiClient>()
+          .createExperience(newExperience, token: token);
 
       if (!mounted) return;
 
@@ -132,7 +129,9 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                 children: [
                   Text('Title: ${createdExperience.title}'),
                   Text('Description: ${createdExperience.description}'),
-                  Text('Category: ${createdExperience.categoryDisplay.isEmpty ? createdExperience.category : createdExperience.categoryDisplay}'),
+                  Text(
+                    'Category: ${createdExperience.categoryDisplay.isEmpty ? createdExperience.category : createdExperience.categoryDisplay}',
+                  ),
                   Text(
                     'Thumbnail: ${createdExperience.thumbnail.isEmpty ? '-' : createdExperience.thumbnail}',
                   ),
@@ -185,30 +184,21 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text(
-              'Sesi login berakhir. Silakan login kembali.',
-            ),
+            content: Text('Sesi login berakhir. Silakan login kembali.'),
           ),
         );
 
         await ensureLoggedIn(context);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              'Gagal menambahkan pengalaman: ${e.message}',
-            ),
-          ),
+          SnackBar(content: Text('Gagal menambahkan pengalaman: ${e.message}')),
         );
       }
     } catch (e) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Terjadi kesalahan: $e'),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Terjadi kesalahan: $e')));
     }
   }
 
@@ -216,9 +206,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Center(
-          child: Text('Add Experience Form'),
-        ),
+        title: const Center(child: Text('Add Experience Form')),
         backgroundColor: Theme.of(context).colorScheme.primary,
         foregroundColor: Theme.of(context).colorScheme.onPrimary,
       ),
