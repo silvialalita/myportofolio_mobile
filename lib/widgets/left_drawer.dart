@@ -1,9 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
 import 'package:myportofolio_mobile/screens/project_form.dart';
+
 import 'package:myportofolio_mobile/screens/experience_form.dart';
+import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
+
 import 'package:myportofolio_mobile/screens/education_form.dart';
+
 import 'package:myportofolio_mobile/screens/login_screen.dart';
+import 'package:myportofolio_mobile/screens/project_list_screen.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:myportofolio_mobile/widgets/auth_guard.dart';
 import 'package:provider/provider.dart';
@@ -42,8 +47,6 @@ class LeftDrawer extends StatelessWidget {
           ListTile(
             leading: Icon(Icons.home_outlined),
             title: const Text('Home'),
-            textColor: Theme.of(context).colorScheme.surface,
-            iconColor: Theme.of(context).colorScheme.surface,
 
             // Navigasi ke halaman utama portofolio
             onTap: () {
@@ -53,11 +56,19 @@ class LeftDrawer extends StatelessWidget {
               );
             },
           ),
+
+          ListTile(
+            leading: const Icon(Icons.code),
+            title: const Text('View Projects'),
+            onTap: () => Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (_) => const ProjectListScreen()),
+            ),
+          ),
+
           ListTile(
             leading: Icon(Icons.add_circle_outline),
             title: const Text('Add Project'),
-            textColor: Theme.of(context).colorScheme.surface,
-            iconColor: Theme.of(context).colorScheme.surface,
 
             // Navigasi ke halaman tambah proyek
             onTap: () async {
@@ -73,13 +84,25 @@ class LeftDrawer extends StatelessWidget {
           ),
 
           ListTile(
+            leading: const Icon(Icons.folder),
+            title: const Text('View Experiences'),
+            onTap: () => Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (_) => const ExperienceListScreen()),
+            ),
+          ),
+
+          ListTile(
             leading: Icon(Icons.add_circle_outline),
             title: const Text('Add Experience'),
-            textColor: Theme.of(context).colorScheme.surface,
-            iconColor: Theme.of(context).colorScheme.surface,
 
             // Navigasi ke halaman tambah pengalaman
-            onTap: () {
+            onTap: () async {
+              // Memastikan pengguna sudah login.
+              final allowed = await ensureLoggedIn(context);
+
+              if (!allowed || !context.mounted) return;
+
               Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(builder: (context) => ExperienceFormPage()),
@@ -90,8 +113,6 @@ class LeftDrawer extends StatelessWidget {
           ListTile(
             leading: Icon(Icons.add_circle_outline),
             title: const Text('Add Education'),
-            textColor: Theme.of(context).colorScheme.surface,
-            iconColor: Theme.of(context).colorScheme.surface,
 
             // Navigasi ke halaman tambah pendidikan
             onTap: () {
