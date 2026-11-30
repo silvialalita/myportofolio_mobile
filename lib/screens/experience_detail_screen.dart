@@ -42,6 +42,7 @@ class ExperienceDetailScreen extends StatelessWidget {
               experience.title,
               style: Theme.of(context).textTheme.headlineSmall,
             ),
+            // Field ID sengaja tidak ditampilkan di interface
             const SizedBox(height: 8),
             Text('Description: ${experience.description}'),
             const SizedBox(height: 8),
@@ -56,6 +57,7 @@ class ExperienceDetailScreen extends StatelessWidget {
             Text('Status: ${experience.isOngoing ? 'On Going' : 'Completed'}'),
             const SizedBox(height: 8),
             Text('Star Count: ${experience.starCount}'),
+            // Field ini sengaja tidak ditampilkan di interface
             // const SizedBox(height: 8),
             // Text('Is Starred: ${experience.isStarred ? 'Yes' : 'No'}'),
             const SizedBox(height: 8),
