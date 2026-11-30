@@ -2,7 +2,14 @@
 
 [![CI](https://github.com/silvialalita/myportofolio_mobile/actions/workflows/main.yaml/badge.svg)](https://github.com/silvialalita/myportofolio_mobile/actions/workflows/main.yaml)
 
+**Nama   :** Silvia Lalita Damayanti   |
+**NPM    :** 2506621863                |
+**Kelas  :** PBP-D                     
+
 Aplikasi mobile portofolio pribadi yang dikembangkan menggunakan Flutter dan bahasa pemrograman Dart. Bagian dari Proyek Individu mata kuliah **Pemrograman Berbasis Platform (PBP)**, Fasilkom UI, Semester Gasal 2026/2027. Aplikasi ini menampilkan portofolio pribadi dan informasi dasar pemilik portofolio.
+
+## Backend
+**[myportofolio repository]** https://github.com/silvialalita/myportofolio
 
 ## Fitur
 
