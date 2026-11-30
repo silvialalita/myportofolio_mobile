@@ -1,5 +1,7 @@
 # MyPortfolio Mobile 
 
+[![CI](https://github.com/silvialalita/myportofolio_mobile/actions/workflows/main.yaml/badge.svg)](https://github.com/silvialalita/myportofolio_mobile/actions/workflows/main.yaml)
+
 Aplikasi mobile portofolio pribadi yang dikembangkan menggunakan Flutter dan bahasa pemrograman Dart. Bagian dari Proyek Individu mata kuliah **Pemrograman Berbasis Platform (PBP)**, Fasilkom UI, Semester Gasal 2026/2027. Aplikasi ini menampilkan portofolio pribadi dan informasi dasar pemilik portofolio.
 
 ## Fitur
@@ -8,7 +10,8 @@ Aplikasi mobile portofolio pribadi yang dikembangkan menggunakan Flutter dan bah
 - **Portfolio Menu:** Menyediakan beberapa menu aksi, seperti Lihat Proyek, Tambah Proyek, dan Logout.
 - **Interactive Feedback:** Menampilkan SnackBar ketika pengguna menekan salah satu tombol.
 - **Custom UI:** Menggunakan ikon dan warna latar yang berbeda untuk setiap tombol menu.
-
+- **Project & Experience List dan Detail:** Menampilkan daftar proyek dan pengalaman yang pernah dikerjakan atau diikuti, beserta detail informasinya. Data proyek dan pengalaman diambil dari backend Django melalui REST API.
+- **Project & Experience Form:** Menyediakan formulir untuk menambahkan data proyek dan pengalaman baru melalui aplikasi, dengan validasi input sebelum data dikirim ke backend melalui REST API.
 
 ## Cara Menjalankan
 
@@ -124,4 +127,45 @@ flutter test         # jalankan widget test
 4. **Apa peran GlobalKey<FormState>, validator, dan validate() saat tombol Simpan ditekan? Berikan satu contoh nilai yang ditolak oleh validasi dan jelaskan mengapa memilih jenis input atau papan ketik saja belum cukup.**
    - `GlobalKey<FormState>` digunakan untuk mengakses dan mengelola state dari `Form` melalui variabel `_formKey`. Setiap input yang memerlukan validasi memiliki `validator` yang berisi aturan untuk menentukan apakah nilai yang dimasukkan valid atau tidak. Ketika tombol Save ditekan, `validate()` akan menjalankan seluruh validator pada formulir. Jika terdapat input yang tidak valid, pesan kesalahan akan ditampilkan dan `AlertDialog` tidak akan muncul. Sebaliknya, jika seluruh input valid, aplikasi akan menampilkan `AlertDialog` yang berisi nilai-nilai yang telah dimasukkan pengguna.
    - Sebagai contoh, input Nama Pengalaman yang hanya berisi spasi seperti `"   "` akan ditolak karena validator menggunakan `trim().isEmpty` untuk memastikan bahwa input tidak hanya terdiri dari whitespace. Pemilihan jenis input atau keyboard saja belum cukup karena hanya membantu mengatur cara pengguna memasukkan data, bukan menjamin bahwa data tersebut memenuhi aturan validasi yang ditentukan oleh aplikasi.
+---
+---
+### **TUGAS 9**
+---
+#### **AI Disclosure 🤖**
+Saya menggunakan Claude untuk membantu memahami alur integrasi backend Django REST Framework dengan Flutter, mulai dari pembuatan model `@JsonSerializable`, penyusunan `ApiClient` dan `ApiException`, penerapan `FutureBuilder`, serta alur autentikasi berbasis token melalui `ensureLoggedIn(context)` dan penanganan status 401. Claude juga membantu saya memahami konsep di balik pipeline CI/CD. 
+
+Strategi yang saya lakukan yaitu memberikan potongan kode, pesan error, dan konteks implementasi yang sedang dikerjakan, kemudian mengajukan pertanyaan mengenai konsep, penyebab masalah, dan alternatif perbaikan, bukan sekadar meminta kode jadi. Saya juga menggunakan AI untuk meninjau kesesuaian implementasi dengan checklist dan rubrik tugas, serta mengidentifikasi kemungkinan error yang belum terdeteksi oleh `flutter analyze`. 
+
+Saran dari AI tidak selalu langsung sesuai dengan proyek saya. Oleh karena itu, seluruh saran yang diberikan tetap saya tinjau, serta saya sesuaikan kembali dengan kebutuhan proyek.
+
+**Flutter Backend Integration, Authentication, and CI/CD** https://claude.ai/share/8cb0eae9-931c-468b-ad2c-c831c859f7b8 
+
+---
+#### **Refleksi**
+1. **Mengapa kita menggunakan `@JsonSerializable(fieldRename: FieldRename.snake)` dan `@JsonKey(includeToJson: false)` alih-alih mengirim objek `Map<String, dynamic>` mentah langsung dari widget? Jelaskan satu bug yang dicegah atau dapat dicegah oleh pendekatan ini pada model bagianmu.**
+
+   `@JsonSerializable(fieldRename: FieldRename.snake)` digunakan agar proses konversi objek Dart ke JSON dan sebaliknya dilakukan secara otomatis dan konsisten. `fieldRename: FieldRename.snake` mengubah nama atribut Dart yang menggunakan camelCase menjadi snake_case sesuai format Django REST Framework. Sementara itu, `@JsonKey(includeToJson: false)` digunakan untuk mengecualikan atribut tertentu ketika objek dikirim ke API.
+
+   Contohnya pada model Project dan Experience, atribut id diberi anotasi tersebut karena ID dibuat oleh backend Django, sehingga tidak perlu dikirim ketika membuat objek Project atau Experience baru. Pendekatan ini mencegah bug seperti kesalahan penamaan atribut JSON, misalnya projectUrl terkirim padahal backend mengharapkan project_url. Selain itu, kita juga mencegah pengiriman id yang seharusnya dibuat secara otomatis oleh backend.
+
+2. **Mengapa `Future` yang diteruskan ke `FutureBuilder` harus diinisialisasi di dalam `initState()` alih-alih langsung di dalam `build()`, dan mengapa `ApiClient` sebaiknya melempar `ApiException` daripada mengembalikan null pada respons HTTP non-2xx?**
+
+   `Future` diinisialisasi di `initState()` agar API hanya dipanggil sekali ketika halaman pertama kali dibuat, bukan setiap widget melakukan rebuild (request berulang) sehingga penggunaan resource lebih efisien. `ApiException` digunakan agar error HTTP non-2xx dapat dikenali dan ditangani dengan jelas, termasuk status code dan pesan error. Jika hanya mengembalikan null, informasi mengenai kegagalan request dan status HTTP dapat menjadi tidak jelas dan menyebabkan proses debugging lebih sulit.
+
+3. **Bandingkan `SessionAuthentication` milik Django (dari Tutorial 04/07) dengan `TokenAuthentication` milik DRF (dari Tutorial 10). Mengapa myportfolio_mobile menggunakan `TokenAuthentication` sementara `SessionAuthentication` tetap diaktifkan pada backend Django?**
    
+   Keduanya sama-sama merupakan metode autentikasi yang digunakan untuk memastikan bahwa request berasal dari pengguna yang sudah terautentikasi. Bedanya, `SessionAuthentication` menggunakan session dan cookie yang disimpan oleh Django dan browser. Metode ini cocok untuk autentikasi di website. Sedangkan `TokenAuthentication` menggunakan token yang dikirim melalui HTTP header `Authorization`. Metode ini lebih sesuai untuk aplikasi mobile karena aplikasi dapat menyimpan token setelah login dan menggunakannya pada request berikutnya, oleh sebab itu myportfolio_mobile menggunakan `TokenAuthentication`. `SessionAuthentication` tetap aktif agar backend masih bisa melayani autentikasi berbasis session melalui browser.
+
+   Jadi, keduanya tidak bersifat saling menggantikan. Backend dapat mendukung kedua metode autentikasi sekaligus, `SessionAuthentication` untuk mengakses backend melalui browser, sedangkan aplikasi mobile menggunakan `TokenAuthentication` sesuai kebutuhan komunikasinya.
+
+4. **Jelaskan peran job `build` (`very_good_workflows`) dan `build_apk` dalam pipeline `.github/workflows/main.yaml` milikmu (termasuk pemeriksaan apa saja yang dijalankan `very_good_workflows` di balik layar). Mengapa berkas `*.g.dart` dimasukkan ke `.gitignore` meskipun CI membutuhkannya untuk menganalisis dan membangun aplikasi?**
+   - `build`: menjalankan setup Flutter dan instalasi dependencies, generate file JSON serialization menggunakan build_runner, formatting, analyze, dan testing menggunakan very_good_workflows untuk melakukan pemeriksaan kualitas kode Flutter secara otomatis.
+   - `build_apk`: membangun aplikasi menjadi APK release dan menyimpan hasilnya sebagai artifact. Job ini berjalan setelah build berhasil. Urutan prosesnya adalah:
+      1. Checkout source code dari repository.
+      2. Setup Flutter.
+      3. Install dependencies menggunakan flutter pub get.
+      4. Generate file JSON serialization menggunakan build_runner.
+      5. Build aplikasi menggunakan flutter build apk --release.
+      6. Upload hasil APK sebagai artifact dengan nama app-release-apk.
+
+   File *.g.dart dimasukkan ke .gitignore karena dihasilkan otomatis oleh `json_serializable` dan `build_runner`. Kita memasukkannya ke `.gitignore` agar repository tidak dipenuhi file hasil generate dan menghindari risiko perbedaan antara file generated dengan kode sumber model yang sebenarnya. CI tetap bisa menggunakannya karena file tersebut dibuat ulang melalui `dart run build_runner build --delete-conflicting-outputs` sebelum proses analisis dan build.
